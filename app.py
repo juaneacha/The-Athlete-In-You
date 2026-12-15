@@ -1,11 +1,13 @@
-"""Flask application for the Athlete In You sport predictor."""
+"""FastAPI application for the Athlete In You sport predictor."""
 
 import math
 import pickle
 from functools import lru_cache
 from pathlib import Path
 
-from flask import Flask, render_template, request
+from fastapi import FastAPI, Request
+from fastapi.responses import HTMLResponse
+from fastapi.templating import Jinja2Templates
 
 
 ROOT_DIR = Path(__file__).resolve().parent
@@ -50,7 +52,8 @@ SPORTS = (
     "Figure Skating",
 )
 
-app = Flask(__name__)
+app = FastAPI()
+templates = Jinja2Templates(directory=str(ROOT_DIR / "templates"))
 
 
 @lru_cache(maxsize=1)
@@ -97,28 +100,38 @@ def form_to_features(form):
     return [sex, age, height, weight_kg, team, season]
 
 
-@app.route("/")
-def home():
-    return render_template("index.html")
+@app.get("/", response_class=HTMLResponse)
+async def home(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="index.html",
+        context={"request": request},
+    )
 
 
-@app.route("/predict", methods=["POST"])
-def predict():
+@app.post("/predict", response_class=HTMLResponse)
+async def predict(request: Request):
+    form = await request.form()
     try:
-        features = form_to_features(request.form)
+        features = form_to_features(form)
     except ValueError as error:
-        return render_template("index.html", error_message=str(error)), 400
+        return templates.TemplateResponse(
+            request=request,
+            name="index.html",
+            context={"request": request, "error_message": str(error)},
+            status_code=400,
+        )
 
     prediction = get_model().predict([features])[0]
     sport_index = int(prediction)
     if sport_index < 0 or sport_index >= len(SPORTS):
         raise ValueError(f"Model returned an unknown sport class: {prediction}")
 
-    return render_template(
-        "results_page.html",
-        sport_to_play=f"Your Body Was Meant For {SPORTS[sport_index]}",
+    return templates.TemplateResponse(
+        request=request,
+        name="results_page.html",
+        context={
+            "request": request,
+            "sport_to_play": f"Your Body Was Meant For {SPORTS[sport_index]}",
+        },
     )
-
-
-if __name__ == "__main__":
-    app.run()

@@ -11,17 +11,17 @@ The Olympics is one of those sports shows that has grown in viewership in recent
  
 **Concepts applied:**
 - Classification Modeling: Naive Bayes, Decision Trees, Random Forest
-- Model Deployment: Heroku, Flask, HTML
+- Model Deployment: Heroku, FastAPI, HTML
 
 ## Run locally
 
-Install the dependencies and start the Flask app from the repository root:
+Install the dependencies and start the FastAPI app from the repository root:
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-python app.py
+uvicorn app:app --reload
 ```
 
 The training script defaults to `training files/athlete_events.csv` and writes
