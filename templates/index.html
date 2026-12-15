@@ -1,29 +1,8 @@
-<html lang="en"><head>
-  <meta charset="UTF-8">
-  
+{% extends "base.html" %}
 
-    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png">
+{% block title %}What Sport Was Your Body Meant To Play?{% endblock %}
 
-    <meta name="apple-mobile-web-app-title" content="CodePen">
-
-    <link rel="shortcut icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico">
-
-    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111">
-    
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-
-
-
-  
-
-  <title>What Sport Was Your Body Meant To Play?</title>
-
-    <link rel="canonical" href="https://codepen.io/freeCodeCamp/pen/VPaoNP">
-  
-  
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css">
-  
+{% block styles %}
 <style>
 @import url('https://fonts.googleapis.com/css?family=Poppins:200i,400&display=swap');
 
@@ -208,33 +187,28 @@ form {
   cursor: pointer;
 }
 </style>
+{% endblock %}
 
-  <script>
-  window.console = window.console || function(t) {};
-</script>
-
-  
-  
-</head>
-
-<body translate="no" data-new-gr-c-s-check-loaded="14.1188.0" data-gr-ext-installed="">
+{% block content %}
   <div class="container">
   <header class="header">
     <h1 id="title" class="text-center">What Sport Was Your Body Meant To Play?</h1>
-    
   </header>
+  {% if error_message %}
+    <p role="alert">{{ error_message }}</p>
+  {% endif %}
   <form action="{{ url_for('predict')}}" method="post" id="survey-form">
     <div class="form-group">
-      <label id="name-label" for="name">Height</label>
-      <input type="number" name="height" id="height" min="49" max="510"  class="form-control" placeholder="Please Enter Height (One Number. e.g 5'6 -- > 56)" required="">
+      <label id="name-label" for="height">Height</label>
+      <input type="number" name="height" id="height" min="49" max="510" class="form-control" placeholder="Enter feet and inches as one number (for example, 56 for 5 ft 6 in)" required>
     </div>
     <div class="form-group">
-      <label id="email-label" for="email">Weight</label>
-      <input type="number" name="weight" id="weight" min="62" max="249"  class="form-control" placeholder="Please Enter Weight (Lb)" required="">
+      <label id="email-label" for="weight">Weight</label>
+      <input type="number" name="weight" id="weight" min="62" max="249" class="form-control" placeholder="Enter weight in pounds" required>
     </div>
     <div class="form-group">
-      <label id="number-label" for="number">Age</label>
-      <input type="number" name="age" id="age" min="10" max="99" class="form-control" placeholder="Age">
+      <label id="number-label" for="age">Age</label>
+      <input type="number" name="age" id="age" min="10" max="99" class="form-control" placeholder="Age" required>
     </div>
     <div class="form-group">
       <p>Sex Assigned at Birth</p>
@@ -725,9 +699,4 @@ form {
     </div>
   </form>
 </div>
-
-  
-
-
-
-</body></html>
+{% endblock %}

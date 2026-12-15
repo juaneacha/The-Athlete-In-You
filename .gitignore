@@ -1,2 +1,4 @@
 models/old_model.pkl
 test.py
+.venv/
+__pycache__/

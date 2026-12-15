@@ -13,6 +13,31 @@ The Olympics is one of those sports shows that has grown in viewership in recent
 - Classification Modeling: Naive Bayes, Decision Trees, Random Forest
 - Model Deployment: Heroku, Flask, HTML
 
+## Run locally
+
+Install the dependencies and start the Flask app from the repository root:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python app.py
+```
+
+The training script defaults to `training files/athlete_events.csv` and writes
+the decision-tree model to `models/model_dt.pkl`. Override either path with
+`--data` or `--model-output`:
+
+```bash
+python "training files/train.py" --data "training files/athlete_events.csv"
+```
+
+Run the application tests with:
+
+```bash
+python -m unittest discover -s tests
+```
+
 ----
 ## Problem Statement
 - How to increase the Olympic’s engagement?
